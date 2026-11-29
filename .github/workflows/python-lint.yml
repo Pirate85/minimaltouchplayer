@@ -1,0 +1,25 @@
+name: Python Syntax & Lint
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Ruff installieren
+        run: pip install ruff
+
+      - name: Syntax & kritische Fehler prüfen
+        run: ruff check --select=E9,F .
