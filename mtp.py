@@ -13,16 +13,14 @@ Backend:  ffmpeg -> Python(Lautstärke/numpy) -> paplay/aplay (Taktung via Audio
 import os
 import re
 import json
-import time
 import queue
 import locale
 import shutil
 import random
 import threading
 import subprocess
-from tkinter import filedialog
 import tkinter.font as tkfont
-from PIL import Image, ImageTk
+from PIL import Image
 import customtkinter as ctk
 
 try:
@@ -471,7 +469,7 @@ class MusicPlayer:
     def _build_ui(self):
         root = self.root
         root.title("MinimalTouchPlayer")
-        sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
+        sw = root.winfo_screenwidth()
         x = max(0, sw - int(self.WIDTH * self.scale) - 24)   # oben rechts (Freiraum neben Monitor)
         y = 16
         root.geometry(f"{int(self.WIDTH*self.scale)}x{int(self.HEIGHT*self.scale)}+{x}+{y}")
@@ -604,7 +602,7 @@ class MusicPlayer:
         self.scale = s
         try:
             ctk.set_widget_scaling(s)          # skaliert alle CTk-Widgets + Schrift
-        except Exception as exc:
+        except Exception:
             print("Zoom-Fehler:", exc)
         self._apply_track_wrap()               # Umbruchbreite des Titels mit dem Zoom anpassen
         self.zoom_label.configure(text=self._zoom_hint())
