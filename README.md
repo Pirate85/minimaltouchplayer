@@ -1,5 +1,9 @@
 # MinimalTouchPlayer (MTP)
 
+[![Python Syntax & Lint](https://github.com/Pirate85/minimaltouchplayer/actions/workflows/python-lint.yml/badge.svg?branch=master)](https://github.com/Pirate85/minimaltouchplayer/actions/workflows/python-lint.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/Pirate85/minimaltouchplayer?label=Release&color=blue)](https://github.com/Pirate85/minimaltouchplayer/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 A minimalist, **square** desktop music player designed for small touch monitors (10", 1920×1280). Large PNG-icon buttons, dark theme, no album art — built to fit into tight desktop corners without wasting space. Zero clutter: just press play.
 
 ## Screenshots
@@ -151,13 +155,21 @@ Architecture: `ffmpeg` decodes immediately into a pipe → Python pump thread sc
 ├── README.md               # This file
 └── packaging/
     ├── build-deb.sh        # One-command .deb builder
-    └── deb/                # Package source tree (DEBIAN/, usr/bin, usr/share/)
+    ├── build-rpm.sh        # One-command .rpm builder
+    ├── deb/                # Debian package source tree
+    └── vendor/             # Bundled CustomTkinter & darkdetect
 ```
 
 ## Uninstalling
 
 ```bash
+# Debian / Ubuntu:
 sudo dpkg -r mtp
+
+# Fedora / RHEL:
+sudo rpm -e mtp
+# or: sudo dnf remove mtp
+
 # Removes: /usr/bin/mtp, /usr/share/applications/mtp.desktop,
 #          /usr/share/icons/hicolor/128x128/apps/mtp.png,
 #          /usr/share/mtp/
