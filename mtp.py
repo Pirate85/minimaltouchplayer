@@ -602,7 +602,7 @@ class MusicPlayer:
         self.scale = s
         try:
             ctk.set_widget_scaling(s)          # skaliert alle CTk-Widgets + Schrift
-        except Exception:
+        except Exception as exc:
             print("Zoom-Fehler:", exc)
         self._apply_track_wrap()               # Umbruchbreite des Titels mit dem Zoom anpassen
         self.zoom_label.configure(text=self._zoom_hint())
@@ -1021,7 +1021,7 @@ class MusicPlayer:
         sec = (float(self.seek.get()) / 100.0) * dur
         try:
             self.engine.seek(sec)
-        except Exception as exc:
+        except Exception:
             self.status.configure(text=f"❌ {S('error')} (seek)")
 
     # ----------------------------- Sync & Poll ----------------------------
